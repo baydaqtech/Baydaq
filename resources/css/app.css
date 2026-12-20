@@ -680,8 +680,8 @@
   .wl-disc g > :not(path) { fill: #E2342C; }
   .wl-narpion { color: #1B1414; }
   .wl-icon { width: 1.6em; height: 1.6em; border-radius: .42em; }
-  .wl-rassad { color: #1F3A5F; }
-  .wl-rassad .wl-square { background: #2E5D9A; }
+  /* Rassad's logo is a 96px image with its own margin: shown at its size so it stays sharp. */
+  .work-logos .wl-img-rassad, .wl-img-rassad { width: 96px; margin-block: -14px; }
 
   /* ---------- A project page ---------- */
   /* Each project brings its own colour for the small accents; everything else is the site's. */
