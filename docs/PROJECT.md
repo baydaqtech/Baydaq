@@ -17,6 +17,13 @@ Keep it current: every change that adds, removes or changes a feature updates th
 
 ## 1. What Baydaq is
 
+> **Right now the site is static (since 2026-12).** Only the public landing (`/`) and the project pages
+> (`/work/{slug}`) are served, with no database: `routes/web.php` mounts nothing else, `bootstrap/providers.php`
+> registers only `AppServiceProvider`, and Fortify, Sanctum, Passkeys and Spatie permission are in
+> `composer.json` → `extra.laravel.dont-discover`. Sessions use cookies, cache uses files, the queue runs in
+> process. Visitors reach Baydaq on WhatsApp. Everything below describes the full product, kept in the code but
+> not mounted; `tests/Feature/StaticSiteTest.php` covers what is live.
+
 A Saudi business suite sold as packages. An **owner** (a client of Baydaq) runs one or more
 **organizations → companies → branches**, and Baydaq gives them, in Arabic and English:
 
@@ -290,8 +297,8 @@ These are deliberately single, shared across modules — never add a second one:
   redirects permanently). The public site doesn't offer partnership or a "tech arm"; projects where Baydaq
   holds a share are still recorded as the `partnership` relationship in admin.
 - **Our work**: the landing shows "Our projects" and the project logos, without boxes (OpsMaster, Nuzul, Nuzul Umrah,
-  Healthy Meals, PC Home). A project with its own website opens it (OpsMaster → opsmaster.tech, PC Home →
-  pchome-dev-k0sgqb.laravel.cloud); the others open their case-study page at `/work/{slug}`: a hero with the logo,
+  Healthy Meals, PC Home, Narpion, Rassad). A project with its own website opens it (OpsMaster → opsmaster.tech, PC Home →
+  pchome-dev-k0sgqb.laravel.cloud, Narpion → narpion-production-gulzbl.laravel.cloud, Rassad → rassad-dev-qde5se.laravel.cloud); the others open their case-study page at `/work/{slug}`: a hero with the logo,
   tagline, numbers and the product in a browser and a phone; the story beside an architecture card; the screens on a
   dark board (large web viewer with thumbnails, phones in a row); what is inside as numbered cards; previous and next
   projects in a loop. Each project's accent colour is set in `app.css` (`.project-{slug}`).

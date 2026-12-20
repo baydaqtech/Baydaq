@@ -18,14 +18,12 @@ export default function Nav() {
         </a>
         <ul>
           <li><a href={to('services')}>{t('landing.nav.services')}</a></li>
-          <li><a href="/products">{t('landing.nav.products')}</a></li>
           <li><a href={to('work')}>{t('landing.nav.work')}</a></li>
           <li><a href={to('about')}>{t('landing.nav.about')}</a></li>
         </ul>
         <div className="nav-actions">
           <a className="nav-lang" href={localeUrls[other]} lang={other} hrefLang={other}>{t(`common.language.${other}`)}</a>
           {/* Sign-in lives in the platform shell: a plain link, so the page fully reloads. */}
-          <a className="btn btn-line nav-login" href="/login">{t('landing.nav.login')}</a>
           <a className="btn btn-gold" href={to('contact')}>{t('landing.nav.contact')}</a>
         </div>
       </div>

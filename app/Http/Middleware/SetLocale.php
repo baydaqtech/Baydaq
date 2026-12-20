@@ -17,7 +17,7 @@ class SetLocale
 
     /**
      * Pick the request's language: an explicit ?lang= wins and is remembered,
-     * then the signed-in user's choice, then the session, then the cookie.
+     * then the session, then the cookie.
      */
     public function handle(Request $request, Closure $next): Response
     {
@@ -27,8 +27,7 @@ class SetLocale
             $this->remember($request, $requested);
             $locale = $requested;
         } else {
-            $locale = $request->user()?->locale
-                ?? $request->session()->get('locale')
+            $locale = $request->session()->get('locale')
                 ?? $request->cookie('locale');
         }
 
@@ -46,11 +45,5 @@ class SetLocale
     {
         $request->session()->put('locale', $locale);
         Cookie::queue('locale', $locale, self::COOKIE_MINUTES);
-
-        $user = $request->user();
-
-        if ($user !== null && $user->locale !== $locale) {
-            $user->forceFill(['locale' => $locale])->save();
-        }
     }
 }

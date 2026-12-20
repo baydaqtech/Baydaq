@@ -16,10 +16,8 @@ export default function Footer() {
           <span>{t('landing.footer.rights', { year })}</span>
           <ul>
             <li><a href={to('services')}>{t('landing.nav.services')}</a></li>
-            <li><a href="/products">{t('landing.nav.products')}</a></li>
             <li><a href={to('work')}>{t('landing.nav.work')}</a></li>
             <li><a href={to('contact')}>{t('landing.nav.contact')}</a></li>
-            <li><a href="/login">{t('landing.nav.login')}</a></li>
           </ul>
           <span className="mono">1. e4 e5 2. Nf3</span>
         </div>

@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Http\Controllers\NotificationController;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Middleware;
@@ -79,36 +78,6 @@ class HandleInertiaRequests extends Middleware
                 'common' => trans('common'),
                 'enums' => trans('enums'),
             ])->as("i18n.{$locale}"),
-            'auth' => [
-                'user' => fn (): ?array => $this->currentUser($request),
-            ],
-            'status' => fn (): ?string => $request->session()->get('status'),
-            'notifications' => fn (): ?array => $request->user() ? ['unread' => $request->user()->unreadNotifications()->count()] : null,
-            // The centre's list is loaded only when the bell is opened (a partial reload).
-            'notification_feed' => Inertia::optional(fn (): array => $request->user() ? NotificationController::feed($request->user()) : []),
-        ];
-    }
-
-    /**
-     * The signed-in user as the UI needs it: who they are and what they may do.
-     *
-     * @return array{id: int, name: string, email: string, locale: string, roles: list<string>, permissions: list<string>}|null
-     */
-    private function currentUser(Request $request): ?array
-    {
-        $user = $request->user();
-
-        if ($user === null) {
-            return null;
-        }
-
-        return [
-            'id' => $user->id,
-            'name' => $user->name,
-            'email' => $user->email,
-            'locale' => $user->locale,
-            'roles' => $user->getRoleNames()->values()->all(),
-            'permissions' => $user->permissionNames(),
         ];
     }
 }

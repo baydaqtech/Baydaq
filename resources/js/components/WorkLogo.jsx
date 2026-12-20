@@ -45,6 +45,10 @@ export default function WorkLogo({ slug, name }) {
           <span className="wl-coral">pc</span><span>h</span><ControllerDisc /><span>me</span>
         </span>
       );
+    case 'narpion':
+      return <span className="wl wl-narpion"><img className="wl-icon" src="/images/work/narpion/logo.svg" alt="" width="40" height="40" /><span className="wl-name">{name}</span></span>;
+    case 'rassad':
+      return <span className="wl wl-rassad"><span className="wl-square" aria-hidden="true">ر</span><span className="wl-name">{name}</span></span>;
     default:
       return <span className="wl"><span className="wl-name">{name}</span></span>;
   }

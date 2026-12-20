@@ -33,6 +33,12 @@ return [
         'pchome' => [
             'url' => 'https://pchome-dev-k0sgqb.laravel.cloud',
         ],
+        'narpion' => [
+            'url' => 'https://narpion-production-gulzbl.laravel.cloud',
+        ],
+        'rassad' => [
+            'url' => 'https://rassad-dev-qde5se.laravel.cloud',
+        ],
     ],
 
 ];

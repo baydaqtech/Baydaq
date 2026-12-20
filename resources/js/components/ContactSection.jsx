@@ -4,7 +4,7 @@ import { useCopy, useT } from '../lib/i18n';
 import { ABOUT_IN_CONTACT } from './About';
 
 // Form or WhatsApp in the contact card. WhatsApp for now: form messages are stored but
-// nothing notifies anyone yet. Set to true to bring the form back (still wired to /contact).
+// the site is static (no /contact route), so the form stays off.
 const SHOW_CONTACT_FORM = false;
 
 // `digits` is the international number without "+" or spaces (Saudi mobile 054 932 9916).
@@ -64,14 +64,6 @@ export default function ContactSection() {
               {SHOW_CONTACT_FORM && SHOW_PHONE_NUMBER && <div><dt>{t('landing.contact.phone')}</dt><dd className="ltr">{WHATSAPP.display}</dd></div>}
               <div><dt>{t('landing.contact.hours_label')}</dt><dd>{t('landing.contact.hours')}</dd></div>
             </dl>
-            {/* The written alternative to WhatsApp: the two request forms (no email address is published). */}
-            <div className="contact-requests">
-              <p>{t('landing.contact.or_request')}</p>
-              <div>
-                <a className="btn btn-line btn-sm" href="/request/project">{t('landing.contact.request_partnership')}</a>
-                <a className="btn btn-line btn-sm" href="/request/service">{t('landing.contact.request_service')}</a>
-              </div>
-            </div>
           </div>
 
           {!SHOW_CONTACT_FORM && (

@@ -80,7 +80,12 @@
     },
     "extra": {
         "laravel": {
-            "dont-discover": []
+            "dont-discover": [
+                "laravel/fortify",
+                "laravel/passkeys",
+                "laravel/sanctum",
+                "spatie/laravel-permission"
+            ]
         }
     },
     "config": {

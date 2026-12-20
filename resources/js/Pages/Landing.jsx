@@ -11,7 +11,6 @@ import ProductsSection from '../components/ProductsSection';
 import PlatformSection from '../components/PlatformSection';
 import Work from '../components/Work';
 import About, { ABOUT_IN_CONTACT } from '../components/About';
-import GetStarted from '../components/GetStarted';
 import ContactSection from '../components/ContactSection';
 import Footer from '../components/Footer';
 import { useCopy } from '../lib/i18n';
@@ -75,7 +74,6 @@ export default function Landing({ products, services, work }) {
           </>
         )}
         <CheckerRule />
-        <GetStarted />
         <ContactSection />
       </main>
       <Footer />

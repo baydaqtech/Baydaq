@@ -205,8 +205,7 @@ export default function WorkProject({ slug, web, mobile, position, previous, nex
                 <p>{w('cta_text')}</p>
               </div>
               <div className="page-cta-btns">
-                <a className="btn btn-gold" href="/request/service">{t('landing.hero.cta_service')}</a>
-                <a className="btn btn-line" href="/#contact">{t('landing.nav.contact')}</a>
+                <a className="btn btn-gold" href="/#contact">{t('landing.nav.contact')}</a>
               </div>
             </div>
           </div>

@@ -17,12 +17,9 @@ export default function Hero() {
           </h1>
           <p className="lede">{t('landing.hero.lede')}</p>
           <div className="actions">
-            <a className="btn btn-gold" href="/request/project">{t('landing.hero.cta_partnership')} <span className="arr" aria-hidden="true">←</span></a>
-            <a className="btn btn-line" href="/request/service">{t('landing.hero.cta_service')}</a>
+            <a className="btn btn-gold" href="#contact">{t('landing.hero.cta_partnership')} <span className="arr" aria-hidden="true">←</span></a>
+            <a className="btn btn-line" href="#work">{t('landing.nav.work')}</a>
           </div>
-          <p className="hero-login">
-            {t('landing.hero.have_account')} <a href="/login">{t('landing.hero.login')}</a>
-          </p>
           <ul className="hero-foot">
             {foot.map((line) => <li key={line}><b>✓</b> {line}</li>)}
           </ul>

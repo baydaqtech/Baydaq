@@ -124,5 +124,13 @@ return [
         'pchome' => [
             'name' => 'PC Home',
         ],
+
+        'narpion' => [
+            'name' => 'Narpion',
+        ],
+
+        'rassad' => [
+            'name' => 'Rassad',
+        ],
     ],
 ];
